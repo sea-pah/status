@@ -1,31 +1,49 @@
-# Change these first
-owner: upptime # Your GitHub organization or username, where this repository lives
-repo: upptime # The name of this repository
+# SEA-PAH uptime monitor and status page (Upptime: https://upptime.js.org)
+#
+# Every 5 minutes GitHub Actions checks each site below. When one goes down,
+# Upptime opens an issue in this repo (the outage log) and posts to the board's
+# Telegram group; it closes the issue when the site recovers.
+#
+# Add or remove a site: edit this file in GitHub's web editor. That's all.
+# Runbook: https://github.com/sea-pah/infra/blob/main/docs/14-status.md
+#
+# Don't edit .github/workflows/: Upptime regenerates them from this file.
+
+owner: sea-pah
+repo: status
 
 sites:
-  - name: Google
-    url: https://www.google.com
-  - name: Wikipedia
-    url: https://en.wikipedia.org
-  - name: Hacker News
-    url: https://news.ycombinator.com
-  - name: Secret Site
-    url: $SECRET_SITE
+  - name: Website
+    url: https://sea-pah.org/
+  - name: Membership (TidyHQ)
+    url: https://seapah.tidyhq.com/
+  - name: Shop
+    url: https://seattle-pups-and-handlers.square.site/
+  - name: Board front door
+    url: https://apps.sea-pah.org/
+  - name: Board handbook
+    url: https://handbook.sea-pah.org/
+  - name: Postiz
+    url: https://postiz.sea-pah.org/
+
+# Telegram alerts: the secrets NOTIFICATION_TELEGRAM, NOTIFICATION_TELEGRAM_BOT_KEY
+# and NOTIFICATION_TELEGRAM_CHAT_ID are set in this repo's Actions secrets.
+# Only secrets listed here are passed to the monitor.
+secrets:
+  - NOTIFICATION_TELEGRAM
+  - NOTIFICATION_TELEGRAM_BOT_KEY
+  - NOTIFICATION_TELEGRAM_CHAT_ID
 
 status-website:
-  # Add your custom domain name, or remove the `cname` line if you don't have a domain
-  # Uncomment the `baseUrl` line if you don't have a custom domain and add your repo name there
-  cname: demo.upptime.js.org
-  # baseUrl: /your-repo-name
-  logoUrl: https://raw.githubusercontent.com/upptime/upptime.js.org/master/static/img/icon.svg
-  name: Upptime
-  introTitle: "**Upptime** is the open-source uptime monitor and status page, powered entirely by GitHub."
-  introMessage: This is a sample status page which uses **real-time** data from our [GitHub repository](https://github.com/upptime/upptime). No server required — just GitHub Actions, Issues, and Pages. [**Get your own for free**](https://github.com/upptime/upptime)
+  cname: status.sea-pah.org
+  logoUrl: https://sea-pah.org/favicon.svg
+  favicon: https://sea-pah.org/favicon.svg
+  name: SEA-PAH Status
+  introTitle: "Is it down, or is it just me?"
+  introMessage: "Live status of SEA-PAH's website and the services members use. Checked every 5 minutes. Questions? Reach out at [sea-pah.org](https://sea-pah.org/)."
   navbar:
     - title: Status
       href: /
-    - title: GitHub
-      href: https://github.com/$OWNER/$REPO
+    - title: sea-pah.org
+      href: https://sea-pah.org/
 
-# Upptime also supports notifications, assigning issues, and more
-# See https://upptime.js.org/docs/configuration
